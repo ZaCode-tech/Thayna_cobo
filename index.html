@@ -3,28 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Doce Elena | Confeitaria Artesanal & Cookies</title>
-  <meta name="description" content="Doce Elena — Confeitaria artesanal, cookies recheados com avelã e chocolate, doces sob encomenda feitos à mão em pequenos lotes." />
+  <title>Doce Elena | Cookies Artesanais em Taquara &amp; Jacarepaguá</title>
+  <meta name="description" content="Doce Elena — Cookies artesanais com afeto, feitos por uma mãe na Taquara e Jacarepaguá, RJ. Avelã, Red Velvet recheado e chocolate nobre sob encomenda." />
+  <meta property="og:title" content="Doce Elena | Cookies Artesanais" />
+  <meta property="og:description" content="Cookies artesanais feitos à mão em pequenos lotes na Taquara / Jacarepaguá. Peça pelo WhatsApp ou Instagram @doceelena_." />
+  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <style>
     :root {
-      --bg-cream: #F6F1EA;
-      --bg-warm: #EFE7DC;
-      --petrol-deep: #143B44;
-      --petrol-mid: #1D4E59;
-      --walnut: #2B1D14;
-      --cocoa: #4A3224;
-      --gold: #C8A45D;
-      --gold-soft: #DFC386;
-      --text-muted: #6A584C;
-      --border-subtle: rgba(43, 29, 20, 0.12);
-      --shadow-soft: 0 24px 60px -18px rgba(20, 59, 68, 0.22);
-      --radius-lg: 20px;
-      --radius-md: 12px;
+      --bg-linen: #F7F1EB;
+      --bg-blush: #F3E5E3;
+      --bg-card: #FCF9F6;
+      --cocoa-deep: #2B1A14;
+      --cocoa-mid: #4E342A;
+      --rose-terracotta: #B96B65;
+      --rose-soft: #E5C7C4;
+      --gold-warm: #C59B57;
+      --text-muted: #6F5951;
+      --border-line: rgba(43, 26, 20, 0.12);
+      --shadow-card: 0 22px 50px -18px rgba(43, 26, 20, 0.16);
+      --radius-lg: 22px;
+      --radius-md: 14px;
     }
 
     * {
@@ -35,8 +36,8 @@
 
     html {
       scroll-behavior: smooth;
-      background-color: var(--bg-cream);
-      color: var(--walnut);
+      background-color: var(--bg-linen);
+      color: var(--cocoa-deep);
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
@@ -50,17 +51,34 @@
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 600;
       line-height: 1.08;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.015em;
     }
 
-    .container {
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      background: var(--cocoa-deep);
+      color: var(--bg-linen);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      z-index: 999;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    .wrap {
       width: 100%;
       max-width: 1180px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Header / Navbar */
+    /* Header */
     header {
       position: fixed;
       top: 0;
@@ -68,20 +86,22 @@
       width: 100%;
       z-index: 100;
       padding: 18px 0;
-      transition: background 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease;
+      background: rgba(247, 241, 235, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(43, 26, 20, 0.06);
+      transition: padding 0.3s ease, box-shadow 0.3s ease;
     }
 
     header.scrolled {
-      background: rgba(246, 241, 234, 0.92);
-      backdrop-filter: blur(12px);
       padding: 12px 0;
-      box-shadow: 0 4px 24px rgba(43, 29, 20, 0.06);
+      box-shadow: 0 6px 24px rgba(43, 26, 20, 0.06);
     }
 
-    .nav-inner {
+    .nav-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 20px;
     }
 
     .brand {
@@ -89,79 +109,118 @@
       align-items: center;
       gap: 12px;
       text-decoration: none;
-      color: var(--bg-cream);
-      transition: color 0.3s ease;
+      color: var(--cocoa-deep);
     }
 
-    header.scrolled .brand {
-      color: var(--walnut);
-    }
-
-    .brand-seal {
-      width: 38px;
-      height: 38px;
+    .brand-badge {
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      display: grid;
-      place-items: center;
+      background: var(--bg-blush);
+      border: 1.5px solid var(--rose-terracotta);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--rose-terracotta);
       font-family: 'Cormorant Garamond', serif;
       font-weight: 700;
-      font-size: 1rem;
-      color: var(--gold);
-      letter-spacing: 0.04em;
+      font-size: 0.95rem;
+      line-height: 1;
     }
 
-    .brand-name {
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-text strong {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.55rem;
       font-weight: 700;
-      letter-spacing: 0.02em;
+      line-height: 1;
+      color: var(--cocoa-deep);
     }
 
-    nav {
+    .brand-text span {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--rose-terracotta);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 26px;
     }
 
-    nav a {
+    .nav-links a {
       text-decoration: none;
-      color: rgba(246, 241, 234, 0.88);
+      color: var(--cocoa-mid);
       font-size: 0.9rem;
       font-weight: 500;
-      transition: color 0.25s ease;
+      transition: color 0.2s ease;
     }
 
-    header.scrolled nav a {
-      color: var(--cocoa);
+    .nav-links a:hover {
+      color: var(--rose-terracotta);
     }
 
-    nav a:hover {
-      color: var(--gold);
-    }
-
-    .btn-nav {
-      background: var(--gold);
-      color: var(--walnut) !important;
-      padding: 10px 20px;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 11px 22px;
       border-radius: 999px;
-      font-weight: 600 !important;
-      font-size: 0.85rem !important;
-      transition: transform 0.2s ease, background 0.2s ease;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
     }
 
-    .btn-nav:hover {
-      background: var(--gold-soft);
-      transform: translateY(-1px);
+    .btn:hover {
+      transform: translateY(-2px);
     }
 
-    /* Hero Editorial Split */
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--cocoa-deep);
+      color: var(--bg-linen) !important;
+    }
+
+    .btn-primary:hover {
+      background: var(--rose-terracotta);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cocoa-deep);
+      border-color: rgba(43, 26, 20, 0.25);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--cocoa-deep);
+      background: rgba(43, 26, 20, 0.04);
+    }
+
+    /* Hero */
     .hero {
-      position: relative;
-      background: linear-gradient(180deg, var(--petrol-deep) 0%, var(--petrol-deep) 76%, var(--bg-cream) 76%, var(--bg-cream) 100%);
-      padding-top: 132px;
-      padding-bottom: 56px;
-      color: var(--bg-cream);
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding: 118px 0 64px;
+      background: linear-gradient(135deg, var(--bg-linen) 0%, var(--bg-blush) 100%);
+      border-bottom: 1px solid var(--border-line);
     }
 
     .hero-grid {
@@ -175,266 +234,170 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      font-size: 0.75rem;
-      font-weight: 600;
-      letter-spacing: 0.18em;
-      color: var(--gold-soft);
+      color: var(--rose-terracotta);
       margin-bottom: 18px;
     }
 
     .eyebrow::before {
       content: "";
-      width: 28px;
-      height: 1px;
-      background: var(--gold);
+      width: 24px;
+      height: 1.5px;
+      background: var(--rose-terracotta);
     }
 
     .hero h1 {
-      font-size: clamp(2.8rem, 5.4vw, 4.7rem);
-      color: var(--bg-cream);
-      margin-bottom: 22px;
+      font-size: clamp(2.7rem, 5.2vw, 4.5rem);
+      color: var(--cocoa-deep);
+      margin-bottom: 20px;
     }
 
     .hero h1 em {
       font-style: italic;
-      color: var(--gold-soft);
+      color: var(--rose-terracotta);
       font-weight: 500;
     }
 
-    .hero-sub {
+    .hero-lead {
       font-size: 1.05rem;
-      color: rgba(246, 241, 234, 0.84);
-      max-width: 490px;
-      margin-bottom: 34px;
+      color: var(--cocoa-mid);
+      max-width: 500px;
+      margin-bottom: 28px;
+    }
+
+    .hero-fact {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 0.86rem;
+      color: var(--cocoa-mid);
+      margin-bottom: 30px;
+    }
+
+    .hero-fact strong {
+      color: var(--cocoa-deep);
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
-      align-items: center;
     }
 
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--gold);
-      color: var(--walnut);
-      text-decoration: none;
-      padding: 15px 28px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
-    }
-
-    .btn-primary:hover {
-      background: var(--gold-soft);
-      transform: translateY(-2px);
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: var(--bg-cream);
-      text-decoration: none;
-      padding: 14px 24px;
-      border-radius: 999px;
-      border: 1px solid rgba(246, 241, 234, 0.28);
-      font-size: 0.92rem;
-      font-weight: 500;
-      transition: border-color 0.25s ease, background 0.25s ease;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--gold);
-      background: rgba(255, 255, 255, 0.05);
-    }
-
-    /* Hero Visual & Stamp */
-    .hero-visual {
+    .hero-media {
       position: relative;
       display: flex;
       justify-content: center;
     }
 
-    .hero-frame {
-      position: relative;
+    .hero-photo-frame {
       width: 100%;
       max-width: 470px;
       aspect-ratio: 1 / 1;
       border-radius: 28px;
       overflow: hidden;
-      box-shadow: var(--shadow-soft);
-      border: 6px solid var(--bg-cream);
+      border: 8px solid var(--bg-card);
+      box-shadow: var(--shadow-card);
       background: #DFC7A7;
     }
 
-    .hero-frame img {
+    .hero-photo-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.6s ease;
     }
 
-    .hero-frame:hover img {
-      transform: scale(1.04);
-    }
-
-    .artisan-stamp {
-      position: absolute;
-      top: -22px;
-      right: -14px;
-      width: 108px;
-      height: 108px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #E7CE93, #C39A4B);
-      color: var(--walnut);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
-      border: 2px dashed rgba(43, 29, 20, 0.38);
-      transform: rotate(10deg);
-      z-index: 5;
-      padding: 8px;
-    }
-
-    .artisan-stamp span:first-child {
-      font-size: 0.6rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    .artisan-stamp strong {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
-      line-height: 1;
-      margin: 2px 0;
-    }
-
-    .artisan-stamp span:last-child {
-      font-size: 0.58rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .hero-caption-bar {
-      margin-top: 28px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border-subtle);
-      color: var(--cocoa);
-    }
-
-    .hero-caption-bar p {
-      font-size: 0.85rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      font-weight: 600;
-    }
-
-    .pill-tags {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .pill-tags span {
-      font-size: 0.78rem;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--bg-warm);
-      color: var(--cocoa);
-      font-weight: 500;
+    .hero-photo-frame:hover img {
+      transform: scale(1.03);
     }
 
     /* Sections */
-    section {
-      padding: 88px 0;
+    section.band {
+      padding: 96px 0;
     }
 
-    .section-head {
+    .section-header {
       max-width: 640px;
-      margin-bottom: 52px;
+      margin-bottom: 48px;
     }
 
-    .section-head .tag {
-      display: inline-block;
+    .section-tag {
+      display: block;
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--petrol-mid);
+      color: var(--rose-terracotta);
       margin-bottom: 10px;
     }
 
-    .section-head h2 {
-      font-size: clamp(2.1rem, 4vw, 3.2rem);
-      color: var(--walnut);
-      margin-bottom: 14px;
+    .section-header h2 {
+      font-size: clamp(2.1rem, 3.8vw, 3.1rem);
+      color: var(--cocoa-deep);
+      margin-bottom: 12px;
     }
 
-    .section-head p {
+    .section-header p {
       color: var(--text-muted);
       font-size: 1rem;
     }
 
-    /* Cardápio / Produtos */
-    .menu-grid {
+    /* Sabores Grid */
+    .flavors-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 28px;
     }
 
-    .product-card {
-      background: #FCF9F5;
-      border: 1px solid var(--border-subtle);
+    .flavor-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-line);
       border-radius: var(--radius-lg);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .product-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 44px -16px rgba(43, 29, 20, 0.14);
+    .flavor-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-card);
     }
 
-    .product-media {
+    .flavor-img {
       position: relative;
-      height: 230px;
-      background: var(--bg-warm);
+      aspect-ratio: 4 / 3;
       overflow: hidden;
+      background: var(--bg-blush);
     }
 
-    .product-media img {
+    .flavor-img img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.45s ease;
     }
 
-    .product-badge {
+    .flavor-card:hover .flavor-img img {
+      transform: scale(1.03);
+    }
+
+    .flavor-pill {
       position: absolute;
       top: 14px;
       left: 14px;
-      background: var(--petrol-deep);
-      color: var(--gold-soft);
+      background: var(--cocoa-deep);
+      color: var(--bg-linen);
       font-size: 0.7rem;
       font-weight: 700;
       letter-spacing: 0.1em;
@@ -443,174 +406,218 @@
       border-radius: 999px;
     }
 
-    .product-body {
+    .flavor-body {
       padding: 24px;
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 20px;
     }
 
-    .product-body h3 {
+    .flavor-body h3 {
       font-size: 1.55rem;
-      color: var(--walnut);
       margin-bottom: 8px;
+      color: var(--cocoa-deep);
     }
 
-    .product-body p {
-      font-size: 0.92rem;
+    .flavor-body p {
+      font-size: 0.94rem;
       color: var(--text-muted);
-      margin-bottom: 20px;
     }
 
-    .product-footer {
+    .flavor-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
       padding-top: 16px;
-      border-top: 1px solid var(--border-subtle);
+      border-top: 1px solid var(--border-line);
+      gap: 12px;
     }
 
-    .price {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--petrol-deep);
-    }
-
-    .price small {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.75rem;
-      font-weight: 500;
-      color: var(--text-muted);
-    }
-
-    .btn-order {
-      background: var(--walnut);
-      color: var(--bg-cream);
-      border: none;
-      padding: 9px 16px;
-      border-radius: 999px;
+    .flavor-note {
       font-size: 0.82rem;
       font-weight: 600;
-      cursor: pointer;
-      transition: background 0.25s ease;
-      text-decoration: none;
+      color: var(--rose-terracotta);
     }
 
-    .btn-order:hover {
-      background: var(--petrol-deep);
+    /* História & Atendimento */
+    .story-band {
+      background: var(--bg-blush);
+      border-top: 1px solid var(--border-line);
+      border-bottom: 1px solid var(--border-line);
     }
 
-    /* Diferenciais Artesanais */
-    .craft-band {
-      background: var(--bg-warm);
-      border-top: 1px solid var(--border-subtle);
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .craft-grid {
+    .story-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 32px;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
     }
 
-    .craft-item {
-      padding: 28px;
-      background: rgba(252, 249, 245, 0.72);
+    .story-visual {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 6px solid var(--bg-card);
+      box-shadow: var(--shadow-card);
+      aspect-ratio: 4 / 3;
+      background: #E8D5C4;
+    }
+
+    .story-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .story-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .story-list li {
+      padding: 16px 20px;
+      background: var(--bg-card);
       border-radius: var(--radius-md);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-line);
+      font-size: 1rem;
+      color: var(--cocoa-mid);
     }
 
-    .craft-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2rem;
-      font-weight: 700;
-      color: var(--gold);
-      margin-bottom: 10px;
+    .story-list strong {
+      color: var(--cocoa-deep);
+      display: block;
+      margin-bottom: 2px;
     }
 
-    .craft-item h3 {
-      font-size: 1.4rem;
-      margin-bottom: 8px;
-    }
-
-    .craft-item p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-    }
-
-    /* Encomendas / Simulador Rápido */
-    .order-box {
-      background: var(--petrol-deep);
-      color: var(--bg-cream);
+    /* Encomendas & Contato */
+    .order-card {
+      background: var(--cocoa-deep);
+      color: var(--bg-linen);
       border-radius: 28px;
       padding: 52px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 44px;
-      align-items: center;
-      box-shadow: var(--shadow-soft);
+      gap: 48px;
+      align-items: start;
+      box-shadow: var(--shadow-card);
     }
 
-    .order-box h2 {
-      font-size: clamp(2rem, 3.6vw, 2.9rem);
-      color: var(--bg-cream);
+    .order-card h2 {
+      font-size: clamp(2.1rem, 3.6vw, 3rem);
+      color: var(--bg-linen);
       margin-bottom: 14px;
     }
 
-    .order-box p {
-      color: rgba(246, 241, 234, 0.82);
+    .order-card p {
+      color: rgba(247, 241, 235, 0.82);
       margin-bottom: 24px;
+    }
+
+    .contact-channels {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .contact-item {
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(247, 241, 235, 0.14);
+      font-size: 0.94rem;
+    }
+
+    .contact-item span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--rose-soft);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .contact-item a {
+      color: var(--bg-linen);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .contact-item a:hover {
+      text-decoration: underline;
     }
 
     .order-form {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
 
-    .order-form label {
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
       font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--gold-soft);
       font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--rose-soft);
     }
 
-    .order-form input,
-    .order-form select,
-    .order-form textarea {
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
       width: 100%;
-      padding: 13px 16px;
+      min-height: 46px;
+      padding: 12px 16px;
       border-radius: 12px;
-      border: 1px solid rgba(246, 241, 234, 0.22);
+      border: 1px solid rgba(247, 241, 235, 0.24);
       background: rgba(255, 255, 255, 0.08);
-      color: var(--bg-cream);
+      color: var(--bg-linen);
       font-family: inherit;
       font-size: 0.95rem;
-      outline: none;
     }
 
-    .order-form select option {
-      background: var(--petrol-deep);
-      color: var(--bg-cream);
+    .field-group select option {
+      background: var(--cocoa-deep);
+      color: var(--bg-linen);
     }
 
-    .order-form input::placeholder,
-    .order-form textarea::placeholder {
-      color: rgba(246, 241, 234, 0.5);
+    .field-group input::placeholder,
+    .field-group textarea::placeholder {
+      color: rgba(247, 241, 235, 0.5);
+    }
+
+    .btn-submit {
+      background: var(--rose-terracotta);
+      color: #FFFFFF;
+      width: 100%;
+      margin-top: 4px;
+      font-size: 0.95rem;
+    }
+
+    .btn-submit:hover {
+      background: #A45852;
     }
 
     /* Footer */
     footer {
-      padding: 48px 0 36px;
-      border-top: 1px solid var(--border-subtle);
-      color: var(--text-muted);
+      padding: 40px 0;
+      border-top: 1px solid var(--border-line);
       font-size: 0.88rem;
+      color: var(--text-muted);
     }
 
-    .footer-inner {
+    .footer-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -618,178 +625,162 @@
       gap: 16px;
     }
 
-    .footer-brand {
+    .footer-title {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.4rem;
       font-weight: 700;
-      color: var(--walnut);
+      color: var(--cocoa-deep);
     }
 
-    /* Responsive */
     @media (max-width: 920px) {
       .hero-grid,
-      .order-box {
-        grid-template-columns: 1fr;
-      }
-
-      .menu-grid,
-      .craft-grid {
+      .story-grid,
+      .order-card,
+      .flavors-grid {
         grid-template-columns: 1fr;
       }
 
       .hero {
-        background: linear-gradient(180deg, var(--petrol-deep) 0%, var(--petrol-deep) 82%, var(--bg-cream) 82%, var(--bg-cream) 100%);
+        padding-top: 104px;
       }
 
-      .artisan-stamp {
-        right: 8px;
-        top: -16px;
-        width: 94px;
-        height: 94px;
-      }
-
-      .order-box {
+      .order-card {
         padding: 32px 24px;
       }
 
-      nav a:not(.btn-nav) {
+      .nav-links a:not(.btn) {
         display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions .btn {
+        width: 100%;
       }
     }
   </style>
 </head>
 <body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo principal</a>
 
-  <header id="navbar">
-    <div class="container nav-inner">
-      <a href="#" class="brand">
-        <span class="brand-seal">DE</span>
-        <span class="brand-name">Doce Elena</span>
+  <header id="topo">
+    <div class="wrap nav-bar">
+      <a href="#topo" class="brand" aria-label="Doce Elena — Página inicial">
+        <span class="brand-badge">DE</span>
+        <span class="brand-text">
+          <strong>Doce Elena</strong>
+          <span>Confeitaria</span>
+        </span>
       </a>
-      <nav>
-        <a href="#cardapio">Cardápio</a>
-        <a href="#processo">Nosso Processo</a>
+
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#sabores">Sabores</a>
+        <a href="#historia">Nossa Cozinha</a>
         <a href="#encomendas">Encomendas</a>
-        <a href="#encomendas" class="btn-nav">Pedir Agora</a>
+        <a href="#encomendas" class="btn btn-primary">Encomendar Cookies</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <!-- Hero Section -->
+  <main id="conteudo">
+    <!-- Hero -->
     <section class="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-copy reveal">
-            <span class="eyebrow">Confeitaria Artesanal • Pequenos Lotes</span>
-            <h1>Indulgência feita à mão, <em>mordida por mordida</em>.</h1>
-            <p class="hero-sub">
-              Cookies de massa amanteigada com gotas de chocolate meio amargo, crosta crocante de avelãs torradas e receitas preparadas frescas sob encomenda pela Doce Elena.
-            </p>
-            <div class="hero-actions">
-              <a href="#encomendas" class="btn-primary">Fazer Encomenda</a>
-              <a href="#cardapio" class="btn-secondary">Explorar Sabores</a>
-            </div>
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">Confeitaria • Taquara &amp; Jacarepaguá</span>
+          <h1>Cookies artesanais com <em>afeto</em>, feitos por uma mãe.</h1>
+          <p class="hero-lead">
+            Massas assadas em pequenos lotes com chocolate nobre, recheios cremosos e castanhas crocantes — direto da cozinha da Doce Elena para a sua mesa no Rio de Janeiro.
+          </p>
+          <div class="hero-fact">
+            <strong>Atendimento local:</strong> Encomendas sob demanda para Taquara, Jacarepaguá e região.
           </div>
-
-          <div class="hero-visual reveal">
-            <div class="artisan-stamp" aria-label="Selo Artesanal Small Batch">
-              <span>Feito à Mão</span>
-              <strong>DE</strong>
-              <span>Small Batch</span>
-            </div>
-            <div class="hero-frame">
-              <!-- Substitua o src pelo caminho da sua foto oficial do cookie (ex: assets/cookie-avela.jpg) -->
-              <img
-                src="420524_2.jpg"
-                alt="Cookie artesanal de chocolate com crosta de avelãs picadas servido em tábua de madeira"
-                onerror="this.src='https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=85'"
-              />
-            </div>
+          <div class="hero-actions">
+            <a href="#encomendas" class="btn btn-primary">Fazer Encomenda no WhatsApp</a>
+            <a href="#sabores" class="btn btn-outline">Conhecer os Sabores</a>
           </div>
         </div>
 
-        <div class="hero-caption-bar reveal">
-          <p>Cookies de Avelã &amp; Chocolate • Feitos no Dia da Entrega</p>
-          <div class="pill-tags">
-            <span>Chocolate Nobre</span>
-            <span>Avelãs Selecionadas</span>
-            <span>Sem Conservantes</span>
+        <div class="hero-media">
+          <div class="hero-photo-frame">
+            <!-- Substitua pelo arquivo local oficial da foto do cookie de avelã (ex: assets/cookie-avela.jpg) -->
+            <img
+              src="420524_2.jpg"
+              alt="Cookie artesanal de chocolate com cobertura de castanhas picadas servido em tábua de madeira"
+              onerror="this.src='https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=900&q=85'"
+            />
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Cardápio -->
-    <section id="cardapio">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="tag">Fornada da Semana</span>
-          <h2>Nossos Clássicos Artesanais</h2>
-          <p>Cada fornada sai do forno no ponto exato: casquinha dourada e crocante por fora, interior macio e úmido por dentro.</p>
+    <!-- Sabores -->
+    <section id="sabores" class="band">
+      <div class="wrap">
+        <div class="section-header">
+          <span class="section-tag">Fornada Artesanal</span>
+          <h2>Nossos Cookies da Casa</h2>
+          <p>Cada receita nasce de preparo cuidadoso, ingredientes selecionados e aquele equilíbrio entre borda dourada e interior macio.</p>
         </div>
 
-        <div class="menu-grid">
-          <!-- Produto 1 -->
-          <article class="product-card reveal">
-            <div class="product-media">
-              <span class="product-badge">Carro-Chefe</span>
+        <div class="flavors-grid">
+          <article class="flavor-card">
+            <div class="flavor-img">
+              <span class="flavor-pill">Destaque</span>
               <img
                 src="420524_2.jpg"
-                alt="Cookie de Chocolate com Avelãs Torradas"
+                alt="Cookie de chocolate com crosta de castanhas e avelãs"
                 onerror="this.src='https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=800&q=80'"
               />
             </div>
-            <div class="product-body">
+            <div class="flavor-body">
               <div>
-                <h3>Cookie Avelã &amp; Cacau Intenso</h3>
-                <p>Massa de cacau 70% recheada com pedaços de chocolate meio amargo e finalizada com avelãs torradas picadas.</p>
+                <h3>Cookie Cacau &amp; Castanhas</h3>
+                <p>Massa intensa de chocolate meio amargo com interior úmido e cobertura generosa de castanhas torradas picadas.</p>
               </div>
-              <div class="product-footer">
-                <span class="price">R$ 16,00 <small>/ unid. 120g</small></span>
-                <button class="btn-order" onclick="selecionarProduto('Cookie Avelã & Cacau Intenso')">Encomendar</button>
+              <div class="flavor-foot">
+                <span class="flavor-note">Assado sob encomenda</span>
+                <button type="button" class="btn btn-primary" onclick="escolherSabor('Cookie Cacau & Castanhas')">Pedir Sabor</button>
               </div>
             </div>
           </article>
 
-          <!-- Produto 2 -->
-          <article class="product-card reveal">
-            <div class="product-media">
-              <span class="product-badge">Clássico</span>
-              <img
-                src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80"
-                alt="Cookie Baunilha e Gotas de Chocolate"
-              />
-            </div>
-            <div class="product-body">
-              <div>
-                <h3>Cookie Baunilha &amp; Duplo Chocolate</h3>
-                <p>Massa amanteigada aromatizada com extrato natural de baunilha, açúcar mascavo e gotas de chocolate ao leite e meio amargo.</p>
-              </div>
-              <div class="product-footer">
-                <span class="price">R$ 14,50 <small>/ unid. 120g</small></span>
-                <button class="btn-order" onclick="selecionarProduto('Cookie Baunilha & Duplo Chocolate')">Encomendar</button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Produto 3 -->
-          <article class="product-card reveal">
-            <div class="product-media">
-              <span class="product-badge">Para Presentear</span>
+          <article class="flavor-card">
+            <div class="flavor-img">
+              <span class="flavor-pill">Recheado</span>
               <img
                 src="https://images.unsplash.com/photo-1618923850107-d1a234d7a73a?auto=format&fit=crop&w=800&q=80"
-                alt="Caixa Degustação Doce Elena"
+                alt="Cookie Red Velvet com gotas de chocolate branco"
               />
             </div>
-            <div class="product-body">
+            <div class="flavor-body">
               <div>
-                <h3>Caixa Degustação (6 Unidades)</h3>
-                <p>Seleção especial embalada para presente com 3 Cookies de Avelã &amp; Cacau e 3 Cookies de Baunilha &amp; Chocolate.</p>
+                <h3>Cookie Red Velvet Cremoso</h3>
+                <p>Massa aveludada de cacau suave com gotas de chocolate branco e recheio cremoso que derrete ao partir.</p>
               </div>
-              <div class="product-footer">
-                <span class="price">R$ 84,00 <small>/ caixa</small></span>
-                <button class="btn-order" onclick="selecionarProduto('Caixa Degustação (6 Unidades)')">Encomendar</button>
+              <div class="flavor-foot">
+                <span class="flavor-note">Favorito do @doceelena_</span>
+                <button type="button" class="btn btn-primary" onclick="escolherSabor('Cookie Red Velvet Cremoso')">Pedir Sabor</button>
+              </div>
+            </div>
+          </article>
+
+          <article class="flavor-card">
+            <div class="flavor-img">
+              <span class="flavor-pill">Clássico</span>
+              <img
+                src="https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80"
+                alt="Cookie tradicional de baunilha com gotas de chocolate"
+              />
+            </div>
+            <div class="flavor-body">
+              <div>
+                <h3>Cookie Baunilha &amp; Gotas</h3>
+                <p>Receita clássica amanteigada com açúcar mascavo, toque de baunilha e pedaços generosos de chocolate ao leite.</p>
+              </div>
+              <div class="flavor-foot">
+                <span class="flavor-note">Ideal para compartilhar</span>
+                <button type="button" class="btn btn-primary" onclick="escolherSabor('Cookie Baunilha & Gotas')">Pedir Sabor</button>
               </div>
             </div>
           </article>
@@ -797,81 +788,102 @@
       </div>
     </section>
 
-    <!-- Diferenciais -->
-    <section id="processo" class="craft-band">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="tag">Padrão Doce Elena</span>
-          <h2>Por que nossos doces têm outro sabor</h2>
-          <p>Aplicamos precisão de confeitaria artesanal em cada etapa, da escolha das castanhas ao descanso da massa.</p>
+    <!-- História -->
+    <section id="historia" class="band story-band">
+      <div class="wrap story-grid">
+        <div class="story-visual">
+          <img
+            src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80"
+            alt="Preparo artesanal de cookies recém-saídos do forno"
+          />
         </div>
 
-        <div class="craft-grid">
-          <div class="craft-item reveal">
-            <div class="craft-num">01</div>
-            <h3>Maturação de 24 Horas</h3>
-            <p>Nossas massas descansam sob refrigeração controlada para desenvolver notas caramelizadas profundas e textura macia no centro.</p>
-          </div>
+        <div>
+          <span class="section-tag">Doce Elena Confeitaria</span>
+          <h2>Feitos à mão, com dedicação em cada fornada</h2>
+          <p>
+            A Doce Elena nasceu do cuidado materno transformado em confeitaria artesanal. Cada cookie é modelado manualmente e assado perto do horário de entrega para preservar aroma, frescor e textura.
+          </p>
 
-          <div class="craft-item reveal">
-            <div class="craft-num">02</div>
-            <h3>Ingredientes Reais</h3>
-            <p>Manteiga de primeira qualidade, chocolate nobre em gotas e avelãs torradas artesanalmente pouco antes de irem ao forno.</p>
-          </div>
-
-          <div class="craft-item reveal">
-            <div class="craft-num">03</div>
-            <h3>Fornadas Sob Demanda</h3>
-            <p>Não trabalhamos com estoque parado. Seu pedido é assado especialmente para o horário combinado de entrega ou retirada.</p>
-          </div>
+          <ul class="story-list">
+            <li>
+              <strong>Produção Fresca</strong>
+              Sem estoque parado: preparamos os pedidos conforme a agenda da semana.
+            </li>
+            <li>
+              <strong>Taquara e Jacarepaguá</strong>
+              Atendimento direto para encomendas individuais, presentes e pequenas celebrações.
+            </li>
+            <li>
+              <strong>Cardápio Atualizado no Instagram</strong>
+              Acompanhe novidades e fornadas do dia em <strong>@doceelena_</strong>.
+            </li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- Pedido Direto -->
-    <section id="encomendas">
-      <div class="container">
-        <div class="order-box reveal">
+    <!-- Encomendas -->
+    <section id="encomendas" class="band">
+      <div class="wrap">
+        <div class="order-card">
           <div>
-            <span class="eyebrow">Atendimento Personalizado</span>
-            <h2>Reserve sua fornada da Doce Elena</h2>
+            <span class="eyebrow" style="color: var(--rose-soft);">Encomendas &amp; Contato</span>
+            <h2>Peça seus cookies da Doce Elena</h2>
             <p>
-              Escolha seus sabores favoritos, a quantidade desejada e envie seu pedido diretamente para o nosso WhatsApp de atendimento.
+              Preencha os detalhes ao lado para abrir uma conversa pronta no WhatsApp com o seu pedido ou entre em contato pelos nossos canais oficiais.
             </p>
-            <div class="pill-tags">
-              <span style="background: rgba(255,255,255,0.1); color: #F6F1EA;">Encomendas para Eventos</span>
-              <span style="background: rgba(255,255,255,0.1); color: #F6F1EA;">Kits Corporativos</span>
+
+            <div class="contact-channels">
+              <div class="contact-item">
+                <span>WhatsApp de Pedidos</span>
+                <a href="https://wa.me/5521982814880" target="_blank" rel="noopener noreferrer">(21) 98281-4880</a>
+              </div>
+
+              <div class="contact-item">
+                <span>Instagram Oficial</span>
+                <a href="https://instagram.com/doceelena_" target="_blank" rel="noopener noreferrer">@doceelena_</a>
+              </div>
+
+              <div class="contact-item">
+                <span>E-mail de Contato</span>
+                <a href="mailto:isacgoncalves2022@gmail.com">isacgoncalves2022@gmail.com</a>
+              </div>
+
+              <div class="contact-item">
+                <span>Região de Atendimento</span>
+                <div>Taquara / Jacarepaguá — Rio de Janeiro, RJ</div>
+              </div>
             </div>
           </div>
 
-          <form class="order-form" id="pedidoForm">
-            <div>
-              <label for="clienteNome">Seu Nome</label>
-              <input type="text" id="clienteNome" placeholder="Ex: Marina Silva" required />
+          <form class="order-form" id="formEncomenda">
+            <div class="field-group">
+              <label for="nomeCliente">Seu Nome</label>
+              <input type="text" id="nomeCliente" placeholder="Digite seu nome" required />
             </div>
 
-            <div>
-              <label for="produtoSelect">Escolha o Produto</label>
-              <select id="produtoSelect">
-                <option value="Cookie Avelã & Cacau Intenso">Cookie Avelã &amp; Cacau Intenso — R$ 16,00</option>
-                <option value="Cookie Baunilha & Duplo Chocolate">Cookie Baunilha &amp; Duplo Chocolate — R$ 14,50</option>
-                <option value="Caixa Degustação (6 Unidades)">Caixa Degustação (6 Unidades) — R$ 84,00</option>
+            <div class="field-group">
+              <label for="saborSelect">Sabor Desejado</label>
+              <select id="saborSelect">
+                <option value="Cookie Cacau & Castanhas">Cookie Cacau &amp; Castanhas</option>
+                <option value="Cookie Red Velvet Cremoso">Cookie Red Velvet Cremoso</option>
+                <option value="Cookie Baunilha & Gotas">Cookie Baunilha &amp; Gotas</option>
+                <option value="Caixa Mista (Vários Sabores)">Caixa Mista (Vários Sabores)</option>
               </select>
             </div>
 
-            <div>
-              <label for="quantidade">Quantidade</label>
-              <input type="number" id="quantidade" min="1" value="4" required />
+            <div class="field-group">
+              <label for="qtdCookies">Quantidade de Cookies</label>
+              <input type="number" id="qtdCookies" min="1" value="4" required />
             </div>
 
-            <div>
-              <label for="observacoes">Observações ou Data de Entrega</label>
-              <textarea id="observacoes" rows="2" placeholder="Ex: Gostaria de receber na sexta-feira à tarde."></textarea>
+            <div class="field-group">
+              <label for="obsPedido">Bairro ou Observações</label>
+              <textarea id="obsPedido" rows="3" placeholder="Ex: Entrega na Taquara, data desejada ou detalhes do pedido"></textarea>
             </div>
 
-            <button type="submit" class="btn-primary" style="border: none; cursor: pointer; justify-content: center; margin-top: 6px;">
-              Enviar Pedido pelo WhatsApp
-            </button>
+            <button type="submit" class="btn btn-submit">Enviar Pedido pelo WhatsApp</button>
           </form>
         </div>
       </div>
@@ -879,80 +891,41 @@
   </main>
 
   <footer>
-    <div class="container footer-inner">
-      <div class="footer-brand">Doce Elena • Confeitaria Artesanal</div>
-      <div>Feito à mão em pequenos lotes • Todos os direitos reservados &copy; 2026</div>
+    <div class="wrap footer-row">
+      <div class="footer-title">Doce Elena • Confeitaria Taquara / Jacarepaguá</div>
+      <div>WhatsApp: (21) 98281-4880 • E-mail: isacgoncalves2022@gmail.com • @doceelena_</div>
     </div>
   </footer>
 
   <script>
-    // Navbar scroll state
-    const navbar = document.getElementById('navbar');
+    const topo = document.getElementById('topo');
     window.addEventListener('scroll', () => {
-      if (window.scrollY > 40) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
+      topo.classList.toggle('scrolled', window.scrollY > 36);
     });
 
-    // Atalho para preencher o formulário ao clicar em "Encomendar" no card
-    function selecionarProduto(nomeProduto) {
-      const select = document.getElementById('produtoSelect');
-      select.value = nomeProduto;
+    function escolherSabor(sabor) {
+      const select = document.getElementById('saborSelect');
+      select.value = sabor;
       document.getElementById('encomendas').scrollIntoView({ behavior: 'smooth' });
     }
 
-    // Envio formatado para WhatsApp
-    document.getElementById('pedidoForm').addEventListener('submit', function (e) {
+    document.getElementById('formEncomenda').addEventListener('submit', function (e) {
       e.preventDefault();
-      const nome = document.getElementById('clienteNome').value.trim();
-      const produto = document.getElementById('produtoSelect').value;
-      const qtd = document.getElementById('quantidade').value;
-      const obs = document.getElementById('observacoes').value.trim();
+      const nome = document.getElementById('nomeCliente').value.trim();
+      const sabor = document.getElementById('saborSelect').value;
+      const qtd = document.getElementById('qtdCookies').value;
+      const obs = document.getElementById('obsPedido').value.trim();
 
-      // Substitua pelo número oficial da Doce Elena (com DDI + DDD)
-      const telefoneWhatsApp = '5521999999999';
-
-      let mensagem = `Olá, *Doce Elena*! Gostaria de fazer uma encomenda:\n\n`;
-      mensagem += `• *Cliente:* ${nome}\n`;
-      mensagem += `• *Item:* ${produto}\n`;
-      mensagem += `• *Quantidade:* ${qtd}\n`;
+      const whatsappNumero = '5521982814880';
+      let texto = `Olá, *Doce Elena*! Gostaria de fazer uma encomenda:\n\n`;
+      texto += `• *Nome:* ${nome}\n`;
+      texto += `• *Sabor:* ${sabor}\n`;
+      texto += `• *Quantidade:* ${qtd} unidade(s)\n`;
       if (obs) {
-        mensagem += `• *Observações:* ${obs}\n`;
+        texto += `• *Observações/Bairro:* ${obs}\n`;
       }
 
-      const url = `https://wa.me/${telefoneWhatsApp}?text=${encodeURIComponent(mensagem)}`;
-      window.open(url, '_blank');
-    });
-
-    // Animações GSAP sutis ao carregar e rolar
-    window.addEventListener('DOMContentLoaded', () => {
-      if (typeof gsap !== 'undefined') {
-        gsap.registerPlugin(ScrollTrigger);
-
-        gsap.from('.hero .reveal', {
-          y: 26,
-          opacity: 0,
-          duration: 0.85,
-          stagger: 0.14,
-          ease: 'power3.out'
-        });
-
-        gsap.utils.toArray('section:not(.hero) .reveal').forEach((el) => {
-          gsap.from(el, {
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 86%',
-              once: true
-            },
-            y: 24,
-            opacity: 0,
-            duration: 0.7,
-            ease: 'power2.out'
-          });
-        });
-      }
+      window.open(`https://wa.me/${whatsappNumero}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
     });
   </script>
 </body>
